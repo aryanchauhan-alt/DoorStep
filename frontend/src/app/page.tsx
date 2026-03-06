@@ -125,7 +125,7 @@ export default function Home() {
           >
             <div>
               <h2 className="text-2xl font-medium tracking-tight mb-2">Are you a service professional?</h2>
-              <p className="text-white/50">Join thousands of providers across India earning ₹50,000+ per month on Urban Company.</p>
+              <p className="text-white/50">Join thousands of providers across India earning ₹50,000+ per month on DoorStep.</p>
             </div>
             <Link
               href="/register/provider"

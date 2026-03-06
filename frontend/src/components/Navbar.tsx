@@ -37,7 +37,7 @@ export default function Navbar() {
           animate={{ opacity: 1, x: 0 }}
           className="text-2xl font-bold tracking-tighter"
         >
-          <Link href="/">UrbanCompany</Link>
+          <Link href="/">DoorStep</Link>
         </motion.div>
 
         <motion.div

@@ -15,9 +15,9 @@ public interface MarketplaceServiceRepository extends JpaRepository<MarketplaceS
 
     @Query("SELECT s FROM MarketplaceService s WHERE s.isActive = true AND " +
             "(:categoryId IS NULL OR s.category.id = :categoryId) AND " +
-            "(:query IS NULL OR LOWER(s.title) LIKE LOWER(CONCAT('%', :query, '%')))")
+            "(:pattern IS NULL OR LOWER(s.title) LIKE :pattern)")
     Page<MarketplaceService> searchServices(
             @Param("categoryId") UUID categoryId,
-            @Param("query") String query,
+            @Param("pattern") String pattern,
             Pageable pageable);
 }

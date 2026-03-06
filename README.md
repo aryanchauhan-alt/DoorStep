@@ -1,4 +1,4 @@
-# ServiNest — On-Demand Home Services Marketplace
+# DoorStep — On-Demand Home Services Marketplace
 
 A full-stack marketplace platform where customers book home services (cleaning, plumbing, electricians, etc.) and service providers manage their bookings — built with Spring Boot, Next.js, PostgreSQL, and Redis.
 

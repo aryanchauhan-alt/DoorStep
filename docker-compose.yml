@@ -1,7 +1,7 @@
 services:
   postgres:
     image: postgres:15-alpine
-    container_name: uc-postgres
+    container_name: ds-postgres
     ports:
       - "5433:5432"
     environment:
@@ -15,7 +15,7 @@ services:
 
   redis:
     image: redis:7-alpine
-    container_name: uc-redis
+    container_name: ds-redis
     ports:
       - "6379:6379"
     volumes:
@@ -27,7 +27,7 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: uc-backend
+    container_name: ds-backend
     ports:
       - "8081:8080"
     environment:
@@ -58,7 +58,8 @@ services:
       args:
         NEXT_PUBLIC_API_URL: http://localhost:8081/api
         NEXT_PUBLIC_RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-rzp_test_placeholder}
-    container_name: uc-frontend
+        NEXT_PUBLIC_GOOGLE_CLIENT_ID: ${NEXT_PUBLIC_GOOGLE_CLIENT_ID:-}
+    container_name: ds-frontend
     ports:
       - "3000:3000"
     depends_on:

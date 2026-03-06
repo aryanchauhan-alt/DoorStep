@@ -2,6 +2,8 @@ package com.urbancompany.marketplace.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import java.math.BigDecimal;
 import java.util.UUID;
 
@@ -27,6 +29,7 @@ public class Provider {
     private String bio;
 
     @Column(columnDefinition = "jsonb")
+    @JdbcTypeCode(SqlTypes.JSON)
     private String kycData;
 
     @Enumerated(EnumType.STRING)

@@ -21,7 +21,10 @@ public class CatalogService {
     public Page<ServiceResponseDTO> searchServices(UUID categoryId, String query, int page, int size, String sortBy) {
         Pageable pageable = PageRequest.of(page, size, Sort.by(sortBy).descending());
 
-        Page<MarketplaceService> results = repository.searchServices(categoryId, query, pageable);
+        String pattern = (query != null && !query.isBlank())
+                ? "%" + query.toLowerCase() + "%"
+                : null;
+        Page<MarketplaceService> results = repository.searchServices(categoryId, pattern, pageable);
 
         return results.map(service -> ServiceResponseDTO.builder()
                 .id(service.getId())

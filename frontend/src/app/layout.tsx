@@ -9,8 +9,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Urban Company",
-  description: "Your one-stop solution for all services",
+  title: "DoorStep",
+  description: "On-demand home services delivered to your doorstep",
 };
 
 export default function RootLayout({
