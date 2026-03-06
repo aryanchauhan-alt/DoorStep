@@ -1,0 +1,75 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: uc-postgres
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_DB: marketplace_db
+      POSTGRES_USER: uc_user
+      POSTGRES_PASSWORD: uc_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - uc-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: uc-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - uc-network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: uc-backend
+    ports:
+      - "8081:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/marketplace_db
+      SPRING_DATASOURCE_USERNAME: uc_user
+      SPRING_DATASOURCE_PASSWORD: uc_password
+      SPRING_REDIS_HOST: redis
+      SPRING_REDIS_PORT: 6379
+      JWT_SECRET: your_super_secret_jwt_key_here_change_in_production_min_256_bits
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-rzp_test_placeholder}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-placeholder_secret}
+      RAZORPAY_COMMISSION_PERCENT: 15
+      CORS_ALLOWED_ORIGINS: http://localhost:3000
+      MAIL_HOST: smtp.gmail.com
+      MAIL_PORT: 587
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - uc-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8081/api
+        NEXT_PUBLIC_RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-rzp_test_placeholder}
+    container_name: uc-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - uc-network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  uc-network:
+    driver: bridge
